@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microbial Bioinformatics | Clinical Applications & AMR Research</title>
+  <meta name="description" content="An open-access educational resource on how bioinformatics helps microbiologists understand antimicrobial resistance, track outbreaks, and advance public health."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --bg2: #edeae1;
+      --ink: #1a1a18;
+      --ink2: #3d3d38;
+      --ink3: #6b6b60;
+      --accent: #1d5c3a;
+      --accent2: #2e7d52;
+      --accent-light: #d4eddf;
+      --gold: #b5862b;
+      --gold-light: #f5ead6;
+      --red: #8b2e2e;
+      --red-light: #f5dada;
+      --blue: #1e3a5f;
+      --blue-light: #d6e4f5;
+      --border: #ccc8bb;
+      --shadow: rgba(26,26,24,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245,242,235,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-decoration: none;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover { color: var(--accent); background: var(--accent-light); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 6rem 5vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(29,92,58,0.07) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink2);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hero-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+
+    /* pipeline diagram */
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.6rem;
+      box-shadow: 0 2px 8px var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .pipeline-step:hover { transform: translateX(4px); box-shadow: 0 4px 16px var(--shadow); }
+
+    .pipeline-step:nth-child(1) { animation-delay: 0.1s; }
+    .pipeline-step:nth-child(2) { animation-delay: 0.2s; }
+    .pipeline-step:nth-child(3) { animation-delay: 0.3s; }
+    .pipeline-step:nth-child(4) { animation-delay: 0.4s; }
+    .pipeline-step:nth-child(5) { animation-delay: 0.5s; }
+    .pipeline-step:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      background: var(--accent);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .step-body span {
+      font-size: 0.78rem;
+      color: var(--ink3);
+    }
+
+    /* ── SECTION COMMON ──────────────────────────────────── */
+    section { padding: 5rem 5vw; }
+
+    section:nth-child(even) { background: var(--bg2); }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--ink2);
+      max-width: 680px;
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+
+    /* ── PROBLEM SECTION ─────────────────────────────────── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .problem-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .problem-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .problem-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .problem-card p { font-size: 0.92rem; color: var(--ink2); }
+
+    .highlight-box {
+      margin-top: 2rem;
+      background: var(--red-light);
+      border-left: 4px solid var(--red);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+      color: var(--red);
+      font-style: italic;
+    }
+
+    /* ── COMPARISON TABLE ────────────────────────────────── */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+
+    .compare-table th {
+      background: var(--ink);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1rem 1.2rem;
+      text-align: left;
+    }
+
+    .compare-table th:first-child { background: var(--accent); }
+
+    .compare-table td {
+      padding: 0.85rem 1.2rem;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:nth-child(even) td { background: var(--bg); }
+
+    .compare-table td:first-child {
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--accent-light);
+    }
+
+    /* ── WORKFLOW ────────────────────────────────────────── */
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .wf-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px var(--shadow);
+      position: relative;
+    }
+
+    .wf-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--accent-light);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .wf-card h3 {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .wf-card p { font-size: 0.84rem; color: var(--ink2); }
+
+    /* ── APPLICATIONS ────────────────────────────────────── */
+    .app-filter {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: #fff;
+      color: var(--ink2);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .app-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .app-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px var(--shadow); }
+
+    .app-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .app-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .app-card h3 {
+      font-weight: 500;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .app-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+      margin-bottom: 0.6rem;
+    }
+
+    .tag-amr    { background: var(--red-light);   color: var(--red); }
+    .tag-id     { background: var(--blue-light);   color: var(--blue); }
+    .tag-phylo  { background: var(--accent-light); color: var(--accent); }
+    .tag-meta   { background: var(--gold-light);   color: var(--gold); }
+    .tag-mobile { background: #f0e6f5;             color: #6b2d8b; }
+    .tag-vis    { background: #e6f0f5;             color: #1e5a75; }
+    .tag-rna    { background: #f5ede6;             color: #8b4513; }
+    .tag-open   { background: #e8f5e6;             color: #2d6b2d; }
+
+    .app-desc { font-size: 0.84rem; color: var(--ink2); margin-bottom: 1rem; }
+
+    .tools-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tool-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid rgba(29,92,58,0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tool-link:hover { background: var(--accent); color: #fff; }
+
+    /* ── TOOLS TABLE ─────────────────────────────────────── */
+    .tools-table-wrap { overflow-x: auto; }
+
+    .tools-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px var(--shadow);
+      min-width: 640px;
+    }
+
+    .tools-table th {
+      background: var(--blue);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.1rem;
+      text-align: left;
+    }
+
+    .tools-table td {
+      padding: 0.8rem 1.1rem;
+      font-size: 0.87rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .tools-table tr:last-child td { border-bottom: none; }
+    .tools-table tr:hover td { background: var(--bg); }
+
+    .tools-table td:first-child { font-weight: 500; color: var(--ink); }
+    .tools-table td:nth-child(2) { color: var(--ink2); font-style: italic; }
+
+    .tools-table .tl { color: var(--accent); text-decoration: none; margin-right: 0.4rem; font-family: 'DM Mono', monospace; font-size: 0.75rem; }
+    .tools-table .tl:hover { text-decoration: underline; }
+
+    /* ── GLOSSARY ────────────────────────────────────────── */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .gloss-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+    }
+
+    .gloss-term {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .gloss-def { font-size: 0.85rem; color: var(--ink2); }
+
+    /* ── ABOUT ───────────────────────────────────────────── */
+    .about-box {
+      background: var(--ink);
+      color: #f5f2eb;
+      border-radius: 12px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-box h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .about-box p {
+      font-size: 0.95rem;
+      color: #c8c8bc;
+      margin-bottom: 0.8rem;
+      font-weight: 300;
+    }
+
+    .about-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-val {
+      font-size: 0.9rem;
+      color: #e8e8e0;
+    }
+
+    .meta-val a {
+      color: #a3d4b8;
+      text-decoration: none;
+    }
+
+    .meta-val a:hover { text-decoration: underline; }
+
+    /* ── FINAL CTA ───────────────────────────────────────── */
+    .final-cta {
+      background: var(--accent);
+      padding: 4rem 5vw;
+      text-align: center;
+      color: #fff;
+    }
+
+    .final-cta p.big {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      font-style: italic;
+    }
+
+    .final-cta p.sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .cta-btn:hover { opacity: 0.85; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: #7a7a72;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    footer a { color: #a8a89e; text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; min-height: auto; padding-top: 3rem; }
+      .about-box { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+      .nav-links { display: none; }
+    }
+
+    /* ── UTILS ───────────────────────────────────────────── */
+    .mt2 { margin-top: 2rem; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">MICROBIAL BIOINFORMATICS</a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#micro-vs-genomics">Micro vs Genomics</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#applications">Applications</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-tag">Open Science · Educational Resource</div>
+    <h1>From bacterial genomes to <em>clinical insight</em></h1>
+    <p class="hero-sub">
+      How bioinformatics helps microbiologists understand antimicrobial resistance,
+      track bacterial spread, and support better public health decisions.
+    </p>
+    <a class="hero-cta" href="#applications">Explore applications ↓</a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Patient sample</strong>
+          <span>Blood, urine, respiratory secretions, tissue…</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Bacterial isolate</strong>
+          <span>Cultured in the microbiology laboratory</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Genome sequencing</strong>
+          <span>Illumina short reads, Nanopore long reads, or hybrid</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Bioinformatic analysis</strong>
+          <span>Assembly · Annotation · Resistance · Phylogeny</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Biological interpretation</strong>
+          <span>Resistance genes, mobile elements, clonal lineages</span>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <strong>Clinical and public health impact</strong>
+          <span>Surveillance · Outbreak investigation · AMR research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="section-label">01 — Context</div>
+  <h2 class="section-title">Antimicrobial resistance: a global challenge</h2>
+  <p class="section-lead">
+    When bacteria acquire resistance mechanisms, standard antibiotic treatments may become
+    less effective. Understanding how resistance arises and spreads is critical for patient
+    care and public health.
+  </p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <span class="icon">🏥</span>
+      <h3>Harder to treat</h3>
+      <p>Resistant infections can require longer hospital stays, more complex treatment regimens, and careful antimicrobial stewardship to preserve effective options.</p>
+    </div>
+    <div class="problem-card">
+      <span class="icon">💊</span>
+      <h3>Fewer antibiotic options</h3>
+      <p>Resistance to multiple antibiotic classes can leave clinicians with very limited choices, making early detection and characterisation essential.</p>
+    </div>
+    <div class="problem-card">
+      <span class="icon">🌍</span>
+      <h3>A global surveillance challenge</h3>
+      <p>Resistant bacteria and resistance genes spread across hospitals, communities, and countries. Genomic surveillance is increasingly essential to track this spread.</p>
+    </div>
+    <div class="problem-card">
+      <span class="icon">🔬</span>
+      <h3>Beyond phenotypic testing</h3>
+      <p>Routine antibiotic susceptibility tests tell us <em>what</em> a bacterium does. Bioinformatics helps explain <em>why</em> — and predicts what it might do next.</p>
+    </div>
+  </div>
+  <div class="highlight-box">
+    Resistance is not only a laboratory result — it can directly affect patient care and clinical outcomes.
+  </div>
+</section>
+
+<!-- MICRO VS GENOMICS -->
+<section id="micro-vs-genomics">
+  <div class="section-label">02 — Comparison</div>
+  <h2 class="section-title">Classical microbiology and bioinformatics: complementary approaches</h2>
+  <p class="section-lead">
+    Classical microbiology describes <em>what</em> a bacterium does phenotypically. Genomics and
+    bioinformatics help explain <em>why</em> — and provide context that phenotypic tests alone cannot reveal.
+  </p>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Classical microbiology</th>
+        <th>Bioinformatics / genomics</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Antibiotic susceptibility testing (AST)</td>
+        <td>Resistance gene detection and characterisation</td>
+      </tr>
+      <tr>
+        <td>MIC determination</td>
+        <td>Genomic context analysis (location, promoters, mobile elements)</td>
+      </tr>
+      <tr>
+        <td>Bacterial species identification</td>
+        <td>Clone and lineage typing (MLST, cgMLST)</td>
+      </tr>
+      <tr>
+        <td>Epidemiological suspicion based on clinical data</td>
+        <td>Phylogenetic comparison and genomic outbreak investigation</td>
+      </tr>
+      <tr>
+        <td>Detection of virulence on selective media</td>
+        <td>Virulence gene profiling across whole genomes</td>
+      </tr>
+      <tr>
+        <td>Manual case-by-case reporting</td>
+        <td>Large-scale genomic surveillance and database integration</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="highlight-box" style="border-color:var(--accent);background:var(--accent-light);color:var(--accent);">
+    Bioinformatics does not replace clinical microbiology — it expands it.
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="section-label">03 — Methodology</div>
+  <h2 class="section-title">A typical bioinformatics workflow</h2>
+  <p class="section-lead">
+    A standard microbial bioinformatics workflow transforms raw sequencing data into
+    biologically interpretable results through a series of well-defined steps.
+  </p>
+  <div class="workflow-steps">
+    <div class="wf-card">
+      <div class="wf-num">01</div>
+      <h3>DNA sequencing</h3>
+      <p>Bacterial DNA is sequenced to generate short reads (Illumina), long reads (Nanopore/PacBio), or both in hybrid approaches.</p>
+    </div>
+    <div class="wf-card">
+      <div class="wf-num">02</div>
+      <h3>Quality control</h3>
+      <p>Raw reads are evaluated and filtered to ensure only high-quality data are used in downstream analyses.</p>
+    </div>
+    <div class="wf-card">
+      <div class="wf-num">03</div>
+      <h3>Genome assembly</h3>
+      <p>Reads are reconstructed into larger genomic sequences (contigs or complete chromosomes and plasmids).</p>
+    </div>
+    <div class="wf-card">
+      <div class="wf-num">04</div>
+      <h3>Genome annotation</h3>
+      <p>Genes, proteins, RNA elements, and other functional features are identified and labelled within the assembled genome.</p>
+    </div>
+    <div class="wf-card">
+      <div class="wf-num">05</div>
+      <h3>Resistance &amp; virulence detection</h3>
+      <p>Known antimicrobial resistance genes and virulence determinants are searched using curated databases.</p>
+    </div>
+    <div class="wf-card">
+      <div class="wf-num">06</div>
+      <h3>Plasmid &amp; clone analysis</h3>
+      <p>Resistance gene location (chromosome vs plasmid) and clonal lineage (sequence type) are determined.</p>
+    </div>
+    <div class="wf-card">
+      <div class="wf-num">07</div>
+      <h3>Phylogenetic analysis</h3>
+      <p>Core-genome SNP or allele-based approaches are used to compare isolates and reconstruct evolutionary relationships.</p>
+    </div>
+    <div class="wf-card">
+      <div class="wf-num">08</div>
+      <h3>Clinical &amp; epidemiological interpretation</h3>
+      <p>Genomic results are integrated with laboratory data, clinical information, and epidemiological context.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="applications">
+  <div class="section-label">04 — Applications</div>
+  <h2 class="section-title">Key applications of microbial bioinformatics</h2>
+  <p class="section-lead">
+    Bioinformatics can address a wide range of questions in clinical microbiology, public health,
+    and antimicrobial resistance research. Filter by area below.
+  </p>
+
+  <figure style="margin-bottom:2.5rem; background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; box-shadow:0 2px 12px var(--shadow);">
+    <img
+      src="Figura_Ejercicio4.png"
+      alt="Overview of bioinformatics applications in microbiology: a circular workflow from sequencing data through quality control, assembly, annotation, analysis and interpretation, surrounded by categorised tool panels."
+      style="width:100%; display:block;"
+    />
+    <figcaption style="padding:1rem 1.5rem; font-size:0.82rem; color:var(--ink3); font-style:italic; border-top:1px solid var(--border); background:var(--bg);">
+      <strong style="font-style:normal; color:var(--ink2);">Figure 1.</strong>
+      Overview of bioinformatics applications in microbiology. The central workflow illustrates the key analytical steps from raw sequencing data to real-world impact, surrounded by categorised panels of representative tools across major application areas.
+    </figcaption>
+  </figure>
+
+  <div class="app-filter">
+    <button class="filter-btn active" onclick="filterApps('all', this)">All</button>
+    <button class="filter-btn" onclick="filterApps('amr', this)">AMR</button>
+    <button class="filter-btn" onclick="filterApps('id', this)">Identification</button>
+    <button class="filter-btn" onclick="filterApps('phylo', this)">Phylogenetics</button>
+    <button class="filter-btn" onclick="filterApps('mobile', this)">Mobile elements</button>
+    <button class="filter-btn" onclick="filterApps('meta', this)">Metagenomics</button>
+    <button class="filter-btn" onclick="filterApps('rna', this)">Transcriptomics</button>
+    <button class="filter-btn" onclick="filterApps('vis', this)">Visualisation</button>
+    <button class="filter-btn" onclick="filterApps('open', this)">Open science</button>
+  </div>
+
+  <div class="apps-grid" id="appsGrid">
+
+    <!-- ID -->
+    <div class="app-card" data-cat="id">
+      <div class="app-card-header">
+        <div class="app-icon">🔍</div>
+        <div>
+          <span class="app-tag tag-id">Identification</span>
+          <h3>Microbial identification</h3>
+        </div>
+      </div>
+      <p class="app-desc">Identify bacteria, fungi, or viruses from genomic sequences or metagenomic reads. Differentiate closely related species and confirm ambiguous clinical identifications.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://ccb.jhu.edu/software/kraken2/" target="_blank">Kraken2</a>
+        <a class="tool-link" href="https://gtdb.ecogenomic.org/" target="_blank">GTDB-Tk</a>
+        <a class="tool-link" href="https://pubmlst.org/" target="_blank">PubMLST</a>
+        <a class="tool-link" href="https://blast.ncbi.nlm.nih.gov/" target="_blank">BLAST</a>
+        <a class="tool-link" href="https://qiime2.org/" target="_blank">QIIME2</a>
+      </div>
+    </div>
+
+    <!-- QC -->
+    <div class="app-card" data-cat="id">
+      <div class="app-card-header">
+        <div class="app-icon">✅</div>
+        <div>
+          <span class="app-tag tag-id">Quality control</span>
+          <h3>Sequencing quality control</h3>
+        </div>
+      </div>
+      <p class="app-desc">Evaluate and filter raw sequencing reads before analysis. Detect adapters, low-quality bases, and contamination to ensure reliable downstream results.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank">FastQC</a>
+        <a class="tool-link" href="https://multiqc.info/" target="_blank">MultiQC</a>
+        <a class="tool-link" href="https://github.com/OpenGene/fastp" target="_blank">fastp</a>
+        <a class="tool-link" href="https://github.com/wdecoster/NanoPlot" target="_blank">NanoPlot</a>
+        <a class="tool-link" href="https://github.com/rrwick/Porechop" target="_blank">Porechop</a>
+      </div>
+    </div>
+
+    <!-- Assembly -->
+    <div class="app-card" data-cat="id">
+      <div class="app-card-header">
+        <div class="app-icon">🧩</div>
+        <div>
+          <span class="app-tag tag-id">Assembly</span>
+          <h3>Genome assembly</h3>
+        </div>
+      </div>
+      <p class="app-desc">Reconstruct complete or draft bacterial genomes from sequencing reads. Obtain contigs, scaffolds, or fully closed chromosomes and plasmids using short, long, or hybrid approaches.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://github.com/ablab/spades" target="_blank">SPAdes</a>
+        <a class="tool-link" href="https://github.com/rrwick/Unicycler" target="_blank">Unicycler</a>
+        <a class="tool-link" href="https://github.com/mikolmogorov/Flye" target="_blank">Flye</a>
+        <a class="tool-link" href="https://github.com/marbl/canu" target="_blank">Canu</a>
+        <a class="tool-link" href="http://quast.sourceforge.net/" target="_blank">QUAST</a>
+      </div>
+    </div>
+
+    <!-- Annotation -->
+    <div class="app-card" data-cat="id">
+      <div class="app-card-header">
+        <div class="app-icon">🏷️</div>
+        <div>
+          <span class="app-tag tag-id">Annotation</span>
+          <h3>Genome annotation</h3>
+        </div>
+      </div>
+      <p class="app-desc">Identify and label genes, proteins, RNA elements, and other functional features within assembled genomes. Produces standardised output for comparative analyses and databases.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://github.com/oschwengers/bakta" target="_blank">Bakta</a>
+        <a class="tool-link" href="https://github.com/tseemann/prokka" target="_blank">Prokka</a>
+        <a class="tool-link" href="https://www.ncbi.nlm.nih.gov/genome/annotation_prok/" target="_blank">PGAP</a>
+        <a class="tool-link" href="https://rast.nmpdr.org/" target="_blank">RAST</a>
+      </div>
+    </div>
+
+    <!-- AMR detection -->
+    <div class="app-card" data-cat="amr">
+      <div class="app-card-header">
+        <div class="app-icon">🦠</div>
+        <div>
+          <span class="app-tag tag-amr">AMR</span>
+          <h3>Resistance gene detection</h3>
+        </div>
+      </div>
+      <p class="app-desc">Screen bacterial genomes for known antimicrobial resistance genes and point mutations. Identify β-lactamases, carbapenemases, aminoglycoside-modifying enzymes, and more.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://www.genomicepidemiology.org/services/resfinder/" target="_blank">ResFinder</a>
+        <a class="tool-link" href="https://card.mcmaster.ca/" target="_blank">CARD / RGI</a>
+        <a class="tool-link" href="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/" target="_blank">AMRFinderPlus</a>
+        <a class="tool-link" href="https://github.com/tseemann/abricate" target="_blank">ABRicate</a>
+        <a class="tool-link" href="https://github.com/phac-nml/staramr" target="_blank">staramr</a>
+      </div>
+    </div>
+
+    <!-- Virulence -->
+    <div class="app-card" data-cat="amr">
+      <div class="app-card-header">
+        <div class="app-icon">⚔️</div>
+        <div>
+          <span class="app-tag tag-amr">Virulence</span>
+          <h3>Virulence gene profiling</h3>
+        </div>
+      </div>
+      <p class="app-desc">Detect toxins, adhesins, siderophores, capsule genes, and secretion systems. Characterise pathotypes (e.g., ExPEC) and compare virulence potential between isolates.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="http://www.mgc.ac.cn/VFs/" target="_blank">VFDB</a>
+        <a class="tool-link" href="https://www.genomicepidemiology.org/services/virulencefinder/" target="_blank">VirulenceFinder</a>
+        <a class="tool-link" href="https://www.genomicepidemiology.org/services/pathogenfinder/" target="_blank">PathogenFinder</a>
+        <a class="tool-link" href="https://github.com/klebgenomics/Kleborate" target="_blank">Kleborate</a>
+      </div>
+    </div>
+
+    <!-- MLST -->
+    <div class="app-card" data-cat="phylo">
+      <div class="app-card-header">
+        <div class="app-icon">🏷️</div>
+        <div>
+          <span class="app-tag tag-phylo">Phylogenetics</span>
+          <h3>Molecular typing &amp; clone identification</h3>
+        </div>
+      </div>
+      <p class="app-desc">Determine the sequence type (ST) of bacterial isolates to identify high-risk clones (e.g., ST131, ST410). Supports epidemiological analysis and global surveillance.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://github.com/tseemann/mlst" target="_blank">MLST</a>
+        <a class="tool-link" href="https://pubmlst.org/" target="_blank">PubMLST</a>
+        <a class="tool-link" href="https://github.com/nickp60/chewBBACA" target="_blank">chewBBACA</a>
+        <a class="tool-link" href="https://enterobase.warwick.ac.uk/" target="_blank">EnteroBase</a>
+        <a class="tool-link" href="https://github.com/klebgenomics/Kleborate" target="_blank">Kleborate</a>
+      </div>
+    </div>
+
+    <!-- Phylogeny -->
+    <div class="app-card" data-cat="phylo">
+      <div class="app-card-header">
+        <div class="app-icon">🌳</div>
+        <div>
+          <span class="app-tag tag-phylo">Phylogenetics</span>
+          <h3>Phylogenetic analysis</h3>
+        </div>
+      </div>
+      <p class="app-desc">Reconstruct evolutionary relationships between isolates using core-genome SNPs or allele-based methods. Differentiate outbreak-related isolates from unrelated cases.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://github.com/tseemann/snippy" target="_blank">Snippy</a>
+        <a class="tool-link" href="http://www.iqtree.org/" target="_blank">IQ-TREE</a>
+        <a class="tool-link" href="https://sanger-pathogens.github.io/gubbins/" target="_blank">Gubbins</a>
+        <a class="tool-link" href="https://github.com/nickjcroucher/gubbins" target="_blank">ClonalFrameML</a>
+        <a class="tool-link" href="https://github.com/lskatz/mashtree" target="_blank">Mashtree</a>
+      </div>
+    </div>
+
+    <!-- Outbreak -->
+    <div class="app-card" data-cat="phylo">
+      <div class="app-card-header">
+        <div class="app-icon">🏨</div>
+        <div>
+          <span class="app-tag tag-phylo">Epidemiology</span>
+          <h3>Outbreak investigation</h3>
+        </div>
+      </div>
+      <p class="app-desc">Combine genomic data with clinical and spatial information to confirm or rule out transmission events. Identify epidemiological links between cases in hospital or community settings.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://microreact.org/" target="_blank">Microreact</a>
+        <a class="tool-link" href="https://nextstrain.org/" target="_blank">Nextstrain</a>
+        <a class="tool-link" href="https://enterobase.warwick.ac.uk/" target="_blank">EnteroBase</a>
+        <a class="tool-link" href="https://www.ncbi.nlm.nih.gov/pathogens/" target="_blank">NCBI Pathogen Detection</a>
+        <a class="tool-link" href="https://github.com/achtman-lab/GrapeTree" target="_blank">GrapeTree</a>
+      </div>
+    </div>
+
+    <!-- Pangenome -->
+    <div class="app-card" data-cat="phylo">
+      <div class="app-card-header">
+        <div class="app-icon">🗺️</div>
+        <div>
+          <span class="app-tag tag-phylo">Comparative genomics</span>
+          <h3>Pangenome analysis</h3>
+        </div>
+      </div>
+      <p class="app-desc">Identify shared (core) and variable (accessory) genes across a set of bacterial isolates. Explore gene content differences associated with resistance, virulence, or ecological niche.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://sanger-pathogens.github.io/Roary/" target="_blank">Roary</a>
+        <a class="tool-link" href="https://github.com/gtonkinhill/panaroo" target="_blank">Panaroo</a>
+        <a class="tool-link" href="https://github.com/gmichat/PPanGGOLiN" target="_blank">PPanGGOLiN</a>
+        <a class="tool-link" href="https://anvio.org/" target="_blank">Anvi'o</a>
+      </div>
+    </div>
+
+    <!-- Plasmids -->
+    <div class="app-card" data-cat="mobile">
+      <div class="app-card-header">
+        <div class="app-icon">💫</div>
+        <div>
+          <span class="app-tag tag-mobile">Mobile elements</span>
+          <h3>Plasmid detection &amp; analysis</h3>
+        </div>
+      </div>
+      <p class="app-desc">Determine whether resistance genes are located on the chromosome or on mobile plasmids. Characterise replicon types, plasmid mobility, and potential for horizontal gene transfer.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://www.genomicepidemiology.org/services/plasmidfinder/" target="_blank">PlasmidFinder</a>
+        <a class="tool-link" href="https://pubmlst.org/plasmid/" target="_blank">pMLST</a>
+        <a class="tool-link" href="https://github.com/phac-nml/mob-suite" target="_blank">MOB-suite</a>
+        <a class="tool-link" href="https://github.com/mikelove/plasme" target="_blank">PLASMe</a>
+        <a class="tool-link" href="https://github.com/nickthetj/mlplasmids" target="_blank">mlplasmids</a>
+      </div>
+    </div>
+
+    <!-- Mobile elements -->
+    <div class="app-card" data-cat="mobile">
+      <div class="app-card-header">
+        <div class="app-icon">🔀</div>
+        <div>
+          <span class="app-tag tag-mobile">Mobile elements</span>
+          <h3>Insertion sequences &amp; integrons</h3>
+        </div>
+      </div>
+      <p class="app-desc">Identify mobile genetic elements such as insertion sequences, transposons, and integrons. Understand how resistance genes are mobilised, rearranged, or brought under new promoters.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://github.com/gem-pasteur/Integron_Finder" target="_blank">IntegronFinder</a>
+        <a class="tool-link" href="https://isfinder.biotoul.fr/" target="_blank">ISfinder</a>
+        <a class="tool-link" href="https://github.com/xielab/ISEScan" target="_blank">ISEScan</a>
+        <a class="tool-link" href="https://mobileelementfinder.org/" target="_blank">MobileElementFinder</a>
+        <a class="tool-link" href="https://tncentral.ncc.unesp.br/" target="_blank">TnCentral</a>
+      </div>
+    </div>
+
+    <!-- Metagenomics -->
+    <div class="app-card" data-cat="meta">
+      <div class="app-card-header">
+        <div class="app-icon">🧫</div>
+        <div>
+          <span class="app-tag tag-meta">Metagenomics</span>
+          <h3>Clinical metagenomics</h3>
+        </div>
+      </div>
+      <p class="app-desc">Analyse all genetic material in a clinical sample without prior culture. Detect pathogens, co-infections, and non-cultivable organisms directly from blood, CSF, or respiratory samples.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://ccb.jhu.edu/software/kraken2/" target="_blank">Kraken2</a>
+        <a class="tool-link" href="https://github.com/jenniferlu717/Bracken" target="_blank">Bracken</a>
+        <a class="tool-link" href="https://huttenhower.sph.harvard.edu/metaphlan/" target="_blank">MetaPhlAn</a>
+        <a class="tool-link" href="https://github.com/fbreitwieser/centrifuge" target="_blank">Centrifuge</a>
+        <a class="tool-link" href="https://github.com/voutcn/megahit" target="_blank">MEGAHIT</a>
+      </div>
+    </div>
+
+    <!-- Microbiome 16S -->
+    <div class="app-card" data-cat="meta">
+      <div class="app-card-header">
+        <div class="app-icon">🌿</div>
+        <div>
+          <span class="app-tag tag-meta">Microbiome</span>
+          <h3>16S rRNA microbiome analysis</h3>
+        </div>
+      </div>
+      <p class="app-desc">Profile microbial communities using the 16S rRNA gene marker. Compare diversity between conditions, treatments, or time points in gut, oral, skin, or environmental microbiomes.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://qiime2.org/" target="_blank">QIIME2</a>
+        <a class="tool-link" href="https://benjjneb.github.io/dada2/" target="_blank">DADA2</a>
+        <a class="tool-link" href="https://www.mothur.org/" target="_blank">mothur</a>
+        <a class="tool-link" href="https://joey711.github.io/phyloseq/" target="_blank">phyloseq</a>
+      </div>
+    </div>
+
+    <!-- Resistome meta -->
+    <div class="app-card" data-cat="meta amr">
+      <div class="app-card-header">
+        <div class="app-icon">🌐</div>
+        <div>
+          <span class="app-tag tag-amr">AMR · Metagenomics</span>
+          <h3>Environmental resistome</h3>
+        </div>
+      </div>
+      <p class="app-desc">Detect resistance genes in complex metagenomic samples from hospitals, wastewater, farms, or gut microbiomes. Monitor resistance dissemination in One Health contexts.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://card.mcmaster.ca/" target="_blank">CARD / RGI</a>
+        <a class="tool-link" href="https://cge.food.dtu.dk/services/ResFinderFG/" target="_blank">ResFinderFG</a>
+        <a class="tool-link" href="https://github.com/meglab-metagenomics/amrplusplus" target="_blank">AMR++</a>
+        <a class="tool-link" href="https://github.com/gaarangoa/deeparg" target="_blank">DeepARG</a>
+      </div>
+    </div>
+
+    <!-- RNA-seq -->
+    <div class="app-card" data-cat="rna">
+      <div class="app-card-header">
+        <div class="app-icon">📈</div>
+        <div>
+          <span class="app-tag tag-rna">Transcriptomics</span>
+          <h3>Bacterial RNA-seq</h3>
+        </div>
+      </div>
+      <p class="app-desc">Study bacterial gene expression under different conditions, such as antibiotic exposure, biofilm formation, or host interaction. Identify differentially expressed genes and resistance-associated regulatory changes.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank">FastQC</a>
+        <a class="tool-link" href="http://bowtie-bio.sourceforge.net/bowtie2/" target="_blank">Bowtie2</a>
+        <a class="tool-link" href="http://subread.sourceforge.net/" target="_blank">featureCounts</a>
+        <a class="tool-link" href="https://bioconductor.org/packages/DESeq2/" target="_blank">DESeq2</a>
+        <a class="tool-link" href="https://bioconductor.org/packages/edgeR/" target="_blank">edgeR</a>
+      </div>
+    </div>
+
+    <!-- CRISPR -->
+    <div class="app-card" data-cat="mobile">
+      <div class="app-card-header">
+        <div class="app-icon">✂️</div>
+        <div>
+          <span class="app-tag tag-mobile">Mobile elements</span>
+          <h3>CRISPR-Cas system detection</h3>
+        </div>
+      </div>
+      <p class="app-desc">Identify CRISPR arrays and Cas proteins in bacterial genomes. Study phage-bacteria co-evolution, horizontal gene transfer history, and potential biotechnological applications.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://crisprcasfinder.herv-w.com/" target="_blank">CRISPRCasFinder</a>
+        <a class="tool-link" href="https://github.com/ctSkennerton/minced" target="_blank">MinCED</a>
+        <a class="tool-link" href="https://github.com/piler/piler" target="_blank">PILER-CR</a>
+      </div>
+    </div>
+
+    <!-- Phages -->
+    <div class="app-card" data-cat="mobile">
+      <div class="app-card-header">
+        <div class="app-icon">🦠</div>
+        <div>
+          <span class="app-tag tag-mobile">Mobile elements</span>
+          <h3>Bacteriophage &amp; prophage detection</h3>
+        </div>
+      </div>
+      <p class="app-desc">Detect prophages integrated in bacterial genomes. Phages contribute to horizontal gene transfer, bacterial evolution, and in some cases to the spread of virulence or resistance genes.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://phaster.ca/" target="_blank">PHASTER</a>
+        <a class="tool-link" href="https://github.com/jiarong/VirSorter2" target="_blank">VirSorter2</a>
+        <a class="tool-link" href="https://github.com/taxbrain-geonomics/genomad" target="_blank">geNomad</a>
+        <a class="tool-link" href="https://github.com/AnantharamanLab/VIBRANT" target="_blank">VIBRANT</a>
+      </div>
+    </div>
+
+    <!-- Variants -->
+    <div class="app-card" data-cat="amr phylo">
+      <div class="app-card-header">
+        <div class="app-icon">🔎</div>
+        <div>
+          <span class="app-tag tag-amr">AMR · Phylogenetics</span>
+          <h3>Variant and mutation detection</h3>
+        </div>
+      </div>
+      <p class="app-desc">Identify SNPs, indels, and chromosomal mutations associated with resistance (e.g., target site alterations, efflux pump regulators). Track within-outbreak evolution.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://github.com/tseemann/snippy" target="_blank">Snippy</a>
+        <a class="tool-link" href="https://github.com/ekg/freebayes" target="_blank">FreeBayes</a>
+        <a class="tool-link" href="https://samtools.github.io/bcftools/" target="_blank">BCFtools</a>
+        <a class="tool-link" href="http://snpeff.sourceforge.net/" target="_blank">SnpEff</a>
+        <a class="tool-link" href="https://github.com/barricklab/breseq" target="_blank">Breseq</a>
+      </div>
+    </div>
+
+    <!-- Visualisation -->
+    <div class="app-card" data-cat="vis">
+      <div class="app-card-header">
+        <div class="app-icon">📊</div>
+        <div>
+          <span class="app-tag tag-vis">Visualisation</span>
+          <h3>Genomic data visualisation</h3>
+        </div>
+      </div>
+      <p class="app-desc">Create phylogenetic trees, resistance heatmaps, plasmid maps, and genetic environment comparisons. Visualisation is essential for communicating complex genomic results.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://itol.embl.de/" target="_blank">iTOL</a>
+        <a class="tool-link" href="https://ggplot2.tidyverse.org/" target="_blank">ggplot2</a>
+        <a class="tool-link" href="https://microreact.org/" target="_blank">Microreact</a>
+        <a class="tool-link" href="https://rrwick.github.io/Bandage/" target="_blank">Bandage</a>
+        <a class="tool-link" href="https://github.com/gamcil/clinker" target="_blank">clinker</a>
+        <a class="tool-link" href="https://github.com/kcleal/easyfig" target="_blank">Easyfig</a>
+      </div>
+    </div>
+
+    <!-- Primers -->
+    <div class="app-card" data-cat="vis">
+      <div class="app-card-header">
+        <div class="app-icon">🧪</div>
+        <div>
+          <span class="app-tag tag-vis">Lab design</span>
+          <h3>Primer &amp; probe design</h3>
+        </div>
+      </div>
+      <p class="app-desc">Design PCR, qPCR, or digital PCR primers and probes using genomic sequences. Verify specificity, check for off-targets, and identify conserved regions across isolates.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://primer3.ut.ee/" target="_blank">Primer3</a>
+        <a class="tool-link" href="https://www.ncbi.nlm.nih.gov/tools/primer-blast/" target="_blank">Primer-BLAST</a>
+        <a class="tool-link" href="https://www.snapgene.com/" target="_blank">SnapGene</a>
+        <a class="tool-link" href="https://www.benchling.com/" target="_blank">Benchling</a>
+      </div>
+    </div>
+
+    <!-- Open science -->
+    <div class="app-card" data-cat="open">
+      <div class="app-card-header">
+        <div class="app-icon">🔓</div>
+        <div>
+          <span class="app-tag tag-open">Open science</span>
+          <h3>Reproducible pipelines</h3>
+        </div>
+      </div>
+      <p class="app-desc">Build reproducible, automated bioinformatics workflows using workflow managers and containers. Share code, track software versions, and allow others to replicate or adapt your analyses.</p>
+      <div class="tools-label">Key tools</div>
+      <div class="tool-links">
+        <a class="tool-link" href="https://github.com/" target="_blank">GitHub</a>
+        <a class="tool-link" href="https://www.nextflow.io/" target="_blank">Nextflow</a>
+        <a class="tool-link" href="https://snakemake.readthedocs.io/" target="_blank">Snakemake</a>
+        <a class="tool-link" href="https://www.docker.com/" target="_blank">Docker</a>
+        <a class="tool-link" href="https://conda.io/" target="_blank">Conda</a>
+        <a class="tool-link" href="https://nf-co.re/" target="_blank">nf-core</a>
+        <a class="tool-link" href="https://usegalaxy.org/" target="_blank">Galaxy</a>
+      </div>
+    </div>
+
+  </div><!-- /apps-grid -->
+</section>
+
+<!-- TOOLS QUICK REFERENCE -->
+<section id="tools">
+  <div class="section-label">05 — Quick reference</div>
+  <h2 class="section-title">Tool summary table</h2>
+  <p class="section-lead">
+    A condensed reference of the most commonly used tools in microbial bioinformatics,
+    grouped by the question they help answer.
+  </p>
+  <div class="tools-table-wrap">
+    <table class="tools-table">
+      <thead>
+        <tr>
+          <th>Application</th>
+          <th>What question does it answer?</th>
+          <th>Key tools</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Species identification</td>
+          <td>What organism is present?</td>
+          <td>
+            <a class="tl" href="https://ccb.jhu.edu/software/kraken2/" target="_blank">Kraken2</a>
+            <a class="tl" href="https://gtdb.ecogenomic.org/" target="_blank">GTDB-Tk</a>
+            <a class="tl" href="https://pubmlst.org/" target="_blank">PubMLST</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Genome assembly</td>
+          <td>Can we reconstruct a complete genome?</td>
+          <td>
+            <a class="tl" href="https://github.com/ablab/spades" target="_blank">SPAdes</a>
+            <a class="tl" href="https://github.com/rrwick/Unicycler" target="_blank">Unicycler</a>
+            <a class="tl" href="https://github.com/mikolmogorov/Flye" target="_blank">Flye</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Genome annotation</td>
+          <td>What genes does this genome contain?</td>
+          <td>
+            <a class="tl" href="https://github.com/oschwengers/bakta" target="_blank">Bakta</a>
+            <a class="tl" href="https://github.com/tseemann/prokka" target="_blank">Prokka</a>
+            <a class="tl" href="https://www.ncbi.nlm.nih.gov/genome/annotation_prok/" target="_blank">PGAP</a>
+          </td>
+        </tr>
+        <tr>
+          <td>AMR gene detection</td>
+          <td>Which resistance genes are present?</td>
+          <td>
+            <a class="tl" href="https://www.genomicepidemiology.org/services/resfinder/" target="_blank">ResFinder</a>
+            <a class="tl" href="https://card.mcmaster.ca/" target="_blank">CARD/RGI</a>
+            <a class="tl" href="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/" target="_blank">AMRFinderPlus</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Plasmid analysis</td>
+          <td>Is resistance located on a plasmid?</td>
+          <td>
+            <a class="tl" href="https://www.genomicepidemiology.org/services/plasmidfinder/" target="_blank">PlasmidFinder</a>
+            <a class="tl" href="https://github.com/phac-nml/mob-suite" target="_blank">MOB-suite</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Mobile elements</td>
+          <td>What IS/integrons are associated with the gene?</td>
+          <td>
+            <a class="tl" href="https://github.com/gem-pasteur/Integron_Finder" target="_blank">IntegronFinder</a>
+            <a class="tl" href="https://isfinder.biotoul.fr/" target="_blank">ISfinder</a>
+            <a class="tl" href="https://mobileelementfinder.org/" target="_blank">MEFinder</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Clone typing</td>
+          <td>Which lineage does this isolate belong to?</td>
+          <td>
+            <a class="tl" href="https://pubmlst.org/" target="_blank">PubMLST</a>
+            <a class="tl" href="https://enterobase.warwick.ac.uk/" target="_blank">EnteroBase</a>
+            <a class="tl" href="https://github.com/klebgenomics/Kleborate" target="_blank">Kleborate</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Phylogenetics</td>
+          <td>Are these isolates genetically related?</td>
+          <td>
+            <a class="tl" href="https://github.com/tseemann/snippy" target="_blank">Snippy</a>
+            <a class="tl" href="http://www.iqtree.org/" target="_blank">IQ-TREE</a>
+            <a class="tl" href="https://sanger-pathogens.github.io/gubbins/" target="_blank">Gubbins</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Outbreak investigation</td>
+          <td>Is there evidence of nosocomial transmission?</td>
+          <td>
+            <a class="tl" href="https://microreact.org/" target="_blank">Microreact</a>
+            <a class="tl" href="https://nextstrain.org/" target="_blank">Nextstrain</a>
+            <a class="tl" href="https://www.ncbi.nlm.nih.gov/pathogens/" target="_blank">NCBI Pathogen Detection</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Metagenomics</td>
+          <td>What organisms are present in a complex sample?</td>
+          <td>
+            <a class="tl" href="https://ccb.jhu.edu/software/kraken2/" target="_blank">Kraken2</a>
+            <a class="tl" href="https://huttenhower.sph.harvard.edu/metaphlan/" target="_blank">MetaPhlAn</a>
+            <a class="tl" href="https://qiime2.org/" target="_blank">QIIME2</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Transcriptomics</td>
+          <td>Which genes are expressed under these conditions?</td>
+          <td>
+            <a class="tl" href="http://bowtie-bio.sourceforge.net/bowtie2/" target="_blank">Bowtie2</a>
+            <a class="tl" href="https://bioconductor.org/packages/DESeq2/" target="_blank">DESeq2</a>
+            <a class="tl" href="https://bioconductor.org/packages/edgeR/" target="_blank">edgeR</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Visualisation</td>
+          <td>How can results be displayed clearly?</td>
+          <td>
+            <a class="tl" href="https://itol.embl.de/" target="_blank">iTOL</a>
+            <a class="tl" href="https://microreact.org/" target="_blank">Microreact</a>
+            <a class="tl" href="https://github.com/gamcil/clinker" target="_blank">clinker</a>
+            <a class="tl" href="https://ggplot2.tidyverse.org/" target="_blank">ggplot2</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Reproducibility</td>
+          <td>Can this analysis be repeated and shared?</td>
+          <td>
+            <a class="tl" href="https://www.nextflow.io/" target="_blank">Nextflow</a>
+            <a class="tl" href="https://snakemake.readthedocs.io/" target="_blank">Snakemake</a>
+            <a class="tl" href="https://nf-co.re/" target="_blank">nf-core</a>
+            <a class="tl" href="https://github.com/" target="_blank">GitHub</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="section-label">06 — Reference</div>
+  <h2 class="section-title">Mini-glossary</h2>
+  <p class="section-lead">Key terms for readers who are new to microbial genomics and bioinformatics.</p>
+  <div class="glossary-grid">
+    <div class="gloss-item">
+      <div class="gloss-term">Antimicrobial resistance (AMR)</div>
+      <div class="gloss-def">The ability of bacteria to survive exposure to antibiotics that would normally inhibit or kill them.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Genome sequencing</div>
+      <div class="gloss-def">Reading the complete DNA sequence of an organism to obtain its genetic blueprint.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Bioinformatics</div>
+      <div class="gloss-def">The use of computational and statistical tools to analyse biological data, particularly sequence data.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Resistance gene</div>
+      <div class="gloss-def">A gene that encodes a mechanism enabling bacteria to survive antibiotic exposure (e.g., a β-lactamase enzyme).</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Plasmid</div>
+      <div class="gloss-def">A mobile, circular DNA molecule separate from the chromosome that can carry resistance genes and transfer between bacteria.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Insertion sequence (IS)</div>
+      <div class="gloss-def">A small mobile genetic element that can move within or between genomes and may influence the expression of nearby genes.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Integron</div>
+      <div class="gloss-def">A genetic element capable of capturing and expressing mobile gene cassettes, often including multiple resistance genes.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Sequence type (ST)</div>
+      <div class="gloss-def">A numerical identifier assigned to a bacterial lineage based on the combination of alleles at defined housekeeping loci (MLST).</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">MIC</div>
+      <div class="gloss-def">Minimum inhibitory concentration — the lowest antibiotic concentration that prevents visible bacterial growth in vitro.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">β-Lactamase</div>
+      <div class="gloss-def">An enzyme produced by some bacteria that inactivates β-lactam antibiotics (penicillins, cephalosporins, carbapenems).</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Horizontal gene transfer (HGT)</div>
+      <div class="gloss-def">The transfer of genetic material between bacteria by mechanisms other than reproduction, facilitating spread of resistance genes.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Phylogenetic tree</div>
+      <div class="gloss-def">A diagram showing evolutionary relationships between organisms or bacterial isolates based on genomic similarities.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Core genome</div>
+      <div class="gloss-def">The set of genes shared by all isolates within a species or group, used as a stable reference for phylogenetic comparison.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">SNP</div>
+      <div class="gloss-def">Single nucleotide polymorphism — a one-base difference in DNA sequence used to compare bacterial isolates at high resolution.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">One Health</div>
+      <div class="gloss-def">An integrated approach recognising that human, animal, and environmental health are interconnected, particularly relevant to AMR surveillance.</div>
+    </div>
+    <div class="gloss-item">
+      <div class="gloss-term">Metagenomics</div>
+      <div class="gloss-def">Sequencing all genetic material in a sample (e.g., a clinical specimen) to identify microorganisms without prior culture.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg);">
+  <div class="section-label">07 — About</div>
+  <div class="about-box">
+    <div>
+      <h2>About this resource</h2>
+      <p>
+        This page was created as part of an Open Science exercise to communicate the real-world impact
+        of scientific research to the general public. It provides an accessible introduction to microbial
+        bioinformatics — an area increasingly central to clinical microbiology, antimicrobial resistance
+        research, and public health surveillance.
+      </p>
+      <p>
+        The content is intentionally broad, covering key applications from genome assembly to outbreak
+        investigation, and includes curated links to freely available tools and databases used by
+        researchers worldwide.
+      </p>
+      <p style="font-size:0.82rem; color:#8a8a80; margin-top:1.5rem;">
+        Created for the IMFAHE Open Science programme · 2025–2026
+      </p>
+    </div>
+    <div class="about-meta">
+      <div class="meta-row">
+        <span class="meta-label">Affiliation</span>
+        <span class="meta-val">PhD Student in Microbiology<br>Universidad de Sevilla</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Research area</span>
+        <span class="meta-val">Antimicrobial resistance · Clinical microbiology · Genomics</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Programme</span>
+        <span class="meta-val">IMFAHE Open Science · 2025–2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <p class="big">"Open genomic microbiology can help transform bacterial DNA into actionable knowledge."</p>
+  <p class="sub">
+    Antimicrobial resistance is a global problem, but genome sequencing and bioinformatics provide
+    powerful tools to understand how resistant bacteria emerge, evolve, and spread.
+  </p>
+  <a class="cta-btn" href="#home">Back to top ↑</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    Universidad de Sevilla · 2026 · Created for IMFAHE Open Science
+  </p>
+</footer>
+
+<!-- FILTER SCRIPT -->
+<script>
+  function filterApps(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.app-card').forEach(card => {
+      if (cat === 'all') {
+        card.style.display = '';
+      } else {
+        const cats = card.dataset.cat || '';
+        card.style.display = cats.includes(cat) ? '' : 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
